@@ -3,3 +3,6 @@
 /writings /writing 301
 /projects /work 301
 /projects/* /work/:splat 301
+/blog/app-reviews-saturday-afternoon /blog/app-reviews-friday-afternoon 301
+/assets/blogs/myniyyah-3/* /assets/blogs/building-myniyyah-journal-categorization/:splat 301
+/assets/blogs/app-reviews-saturday-afternoon/* /assets/blogs/app-reviews-friday-afternoon/:splat 301

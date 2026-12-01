@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { blogPosts } from "../data/portfolio";
+import { sortedBlogPosts } from "../data/portfolio";
 import { SITE_URL, escapeXml, parseRFC822Date } from "../utils/seo";
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = (site ? site.origin : SITE_URL).replace(/\/$/, "");
 
-  const items = blogPosts
+  const items = sortedBlogPosts
     .map((post) => {
       const postUrl = `${origin}/blog/${post.slug}`;
       const pubDate = parseRFC822Date(post.date);
