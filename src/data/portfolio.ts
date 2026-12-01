@@ -644,6 +644,7 @@ Thank you to all Blutizen (Budi Luhur students) who left 5 stars and shared help
       "Experiment building a fleet management system with Flutter and Firebase using AI assistance - exploring clean architecture concepts while keeping API costs around $20.",
     tags: ["AI", "Flutter", "Firebase", "MobileDevelopment"],
     featured: true,
+    images: ["/assets/blogs/vibe-coding-fleet-management/image-1.jpg"],
     content: `A while back, I experimented with building a mobile-based fleet management system with a modest API budget cap of around $20. The outcome was quite satisfying—the application runs smoothly, even though several features could still use refinement.
 
 Architecturally, this project attempts to adopt clean architecture principles, though I'm still learning and evaluating whether every pattern strictly adheres to best practices.
@@ -719,11 +720,28 @@ const postTimestamp = (post: BlogPost) => new Date(`1 ${post.date}`).getTime();
 
 /** Newest first; later series parts win ties within the same month. */
 export const sortedBlogPosts: BlogPost[] = [...blogPosts].sort(
-  (a, b) =>
-    postTimestamp(b) - postTimestamp(a) || (b.series?.part ?? 0) - (a.series?.part ?? 0),
+  (a, b) => postTimestamp(b) - postTimestamp(a) || (b.series?.part ?? 0) - (a.series?.part ?? 0),
 );
 
 export const featuredBlogPosts: BlogPost[] = sortedBlogPosts.filter((post) => post.featured);
+
+export interface BlogSeries {
+  name: string;
+  parts: BlogPost[];
+}
+
+/** Series ordered by their latest part (newest first); parts ordered 1..n. */
+export const blogSeries: BlogSeries[] = [
+  ...new Set(sortedBlogPosts.flatMap((post) => (post.series ? [post.series.name] : []))),
+].map((name) => ({
+  name,
+  parts: sortedBlogPosts
+    .filter((post) => post.series?.name === name)
+    .sort((a, b) => (a.series?.part ?? 0) - (b.series?.part ?? 0)),
+}));
+
+/** "Building MyNiyyah #2: Journal Categories" -> "Journal Categories" */
+export const seriesPartTitle = (post: BlogPost): string => post.title.replace(/^.*?#\d+:\s*/, "");
 
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/mohammad-zaghy-zalayetha-sofjan/",

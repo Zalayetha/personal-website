@@ -4,7 +4,10 @@ import Favicon from "../components/layout/Favicon.astro";
 import SEO from "../components/layout/SEO.astro";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
-import { blogPosts } from "../data/portfolio";
+import { blogSeries, featuredBlogPosts, seriesPartTitle, sortedBlogPosts } from "../data/portfolio";
+
+const [lead, ...restFeatured] = featuredBlogPosts;
+const archive = sortedBlogPosts.filter((post) => !post.featured && !post.series);
 
 const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -41,44 +44,96 @@ const breadcrumbs = [
                 </p>
             </header>
 
-            <div class="flex flex-col border-t border-[#e2e8f0]">
-                {
-                    blogPosts.map((post) => (
-                        <article class="border-b border-[#e2e8f0] py-7 sm:py-9">
-                            <a
-                                href={`/blog/${post.slug}`}
-                                class="group block no-underline"
-                            >
-                                <div class="flex items-baseline justify-between gap-4">
-                                    <h2 class="text-[17px] sm:text-[19px] font-semibold tracking-[-0.025em] text-[#0f172a] m-0 group-hover:text-[#008752] group-hover:underline underline-offset-4 decoration-1">
-                                        {post.title}
-                                    </h2>
-                                    <span class="link-arrow text-sm text-[#64748b] group-hover:text-[#008752] hidden sm:inline-block" aria-hidden="true">
-                                        ↗
-                                    </span>
-                                </div>
+            {
+                lead && (
+                    <a
+                        href={`/blog/${lead.slug}`}
+                        class="group grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-6 md:gap-10 no-underline mb-12"
+                    >
+                        <div class="w-full aspect-[4/3] rounded-lg border border-[#e2e8f0] bg-[#e8f8f0] overflow-hidden flex items-center justify-center p-4">
+                            {lead.images?.[0] ? (
+                                <img src={lead.images[0]} alt="" class="max-w-full max-h-full object-contain rounded-md" />
+                            ) : (
+                                <span class="font-mono text-[13px] text-[#008752]">#{lead.tags[0]}</span>
+                            )}
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="eyebrow text-[#008752] mb-3">Latest essay</span>
+                            <h2 class="text-[clamp(24px,3vw,32px)] font-bold tracking-[-0.04em] leading-[1.15] text-[#0f172a] m-0 group-hover:text-[#008752]">
+                                {lead.title}
+                            </h2>
+                            <p class="text-[15px] text-[#64748b] leading-[1.75] mt-3 mb-4">{lead.excerpt}</p>
+                            <time class="font-mono text-[11px] text-[#64748b]">{lead.date}</time>
+                        </div>
+                    </a>
+                )
+            }
 
-                                <p class="text-[14px] text-[#64748b] leading-[1.7] mt-2 mb-3 max-w-2xl">
-                                    {post.excerpt}
-                                </p>
-
-                                <div class="flex items-center gap-4 text-xs">
-                                    <time class="text-[#64748b] font-mono text-[11px]">
-                                        {post.date}
-                                    </time>
-                                    <span class="text-[#e2e8f0]">&middot;</span>
-                                    <div class="flex items-center gap-2">
-                                        {post.tags.slice(0, 2).map((tag) => (
-                                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#e8f8f0] text-[#008752] border border-[#008752]/20 font-medium">
-                                                #{tag}
-                                            </span>
-                                        ))}
-                                    </div>
+            {
+                restFeatured.length > 0 && (
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 pb-12 mb-12 border-b border-[#e2e8f0]">
+                        {restFeatured.map((post) => (
+                            <a href={`/blog/${post.slug}`} class="group flex flex-col no-underline">
+                                <div class="w-full aspect-[16/10] rounded-md border border-[#e2e8f0] bg-[#e8f8f0] overflow-hidden flex items-center justify-center p-3 mb-3">
+                                    {post.images?.[0] ? (
+                                        <img src={post.images[0]} alt="" loading="lazy" class="max-w-full max-h-full object-contain rounded" />
+                                    ) : (
+                                        <span class="font-mono text-[12px] text-[#008752]">#{post.tags[0]}</span>
+                                    )}
                                 </div>
+                                <h3 class="text-[16px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0f172a] m-0 group-hover:text-[#008752]">
+                                    {post.title}
+                                </h3>
+                                <time class="font-mono text-[11px] text-[#64748b] mt-2">{post.date}</time>
                             </a>
-                        </article>
-                    ))
-                }
+                        ))}
+                    </div>
+                )
+            }
+
+            <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px] gap-10">
+                <section aria-labelledby="archive-title">
+                    <h2 id="archive-title" class="eyebrow text-[#64748b] mb-4">Archive</h2>
+                    <ul class="m-0 p-0 list-none">
+                        {
+                            archive.map((post) => (
+                                <li class="py-3 border-b border-dashed border-[#e2e8f0]">
+                                    <a href={`/blog/${post.slug}`} class="group no-underline">
+                                        <time class="block font-mono text-[11px] text-[#64748b]">{post.date}</time>
+                                        <span class="text-[14px] text-[#0f172a] group-hover:text-[#008752] group-hover:underline underline-offset-4">
+                                            {post.title}
+                                        </span>
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </section>
+
+                <aside class="md:sticky md:top-24 self-start flex flex-col gap-6">
+                    {
+                        blogSeries.map((series) => (
+                            <div class="rounded-lg border border-[#008752]/20 bg-[#e8f8f0] p-5">
+                                <span class="eyebrow text-[#008752]">Build log</span>
+                                <p class="text-[17px] font-semibold tracking-[-0.02em] text-[#0f172a] mt-1 mb-4">{series.name}</p>
+                                <ol class="m-0 p-0 list-none flex flex-col gap-3 border-l border-[#008752]/25">
+                                    {series.parts.map((post) => (
+                                        <li class="pl-4">
+                                            <a href={`/blog/${post.slug}`} class="group no-underline block text-[13px] leading-snug text-[#0f172a]">
+                                                <span class="font-mono text-[10px] text-[#008752] block">
+                                                    Part {post.series?.part} · {post.date}
+                                                </span>
+                                                <span class="group-hover:text-[#008752] group-hover:underline underline-offset-4">
+                                                    {seriesPartTitle(post)}
+                                                </span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        ))
+                    }
+                </aside>
             </div>
         </main>
         <Footer />
