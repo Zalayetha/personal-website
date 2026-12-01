@@ -50,11 +50,11 @@ const breadcrumbs = [
                         href={`/blog/${lead.slug}`}
                         class="group grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-6 md:gap-10 no-underline mb-12"
                     >
-                        <div class="w-full aspect-[4/3] rounded-lg border border-[#e2e8f0] bg-[#e8f8f0] overflow-hidden flex items-center justify-center p-4">
+                        <div class="w-full aspect-[4/3] rounded-xl border border-line bg-surface overflow-hidden flex items-center justify-center p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.14)] transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_20px_40px_-16px_rgba(15,23,42,0.2)]">
                             {lead.images?.[0] ? (
-                                <img src={lead.images[0]} alt="" class="max-w-full max-h-full object-contain rounded-md" />
+                                <img src={lead.images[0]} alt="" class="max-w-full max-h-full object-contain rounded-md shadow-sm" />
                             ) : (
-                                <span class="font-mono text-[13px] text-[#008752]">#{lead.tags[0]}</span>
+                                <span class="font-mono text-[13px] text-[#64748b]">#{lead.tags[0]}</span>
                             )}
                         </div>
                         <div class="flex flex-col justify-center">
@@ -74,11 +74,11 @@ const breadcrumbs = [
                     <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 pb-12 mb-12 border-b border-[#e2e8f0]">
                         {restFeatured.map((post) => (
                             <a href={`/blog/${post.slug}`} class="group flex flex-col no-underline">
-                                <div class="w-full aspect-[16/10] rounded-md border border-[#e2e8f0] bg-[#e8f8f0] overflow-hidden flex items-center justify-center p-3 mb-3">
+                                <div class="w-full aspect-[16/10] rounded-lg border border-line bg-surface overflow-hidden flex items-center justify-center p-3 mb-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_16px_32px_-12px_rgba(15,23,42,0.18)]">
                                     {post.images?.[0] ? (
-                                        <img src={post.images[0]} alt="" loading="lazy" class="max-w-full max-h-full object-contain rounded" />
+                                        <img src={post.images[0]} alt="" loading="lazy" class="max-w-full max-h-full object-contain rounded shadow-sm" />
                                     ) : (
-                                        <span class="font-mono text-[12px] text-[#008752]">#{post.tags[0]}</span>
+                                        <span class="font-mono text-[12px] text-[#64748b]">#{post.tags[0]}</span>
                                     )}
                                 </div>
                                 <h3 class="text-[16px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0f172a] m-0 group-hover:text-[#008752]">
@@ -113,10 +113,10 @@ const breadcrumbs = [
                 <aside class="md:sticky md:top-24 self-start flex flex-col gap-6">
                     {
                         blogSeries.map((series) => (
-                            <div class="rounded-lg border border-[#008752]/20 bg-[#e8f8f0] p-5">
+                            <div class="rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)]">
                                 <span class="eyebrow text-[#008752]">Build log</span>
                                 <p class="text-[17px] font-semibold tracking-[-0.02em] text-[#0f172a] mt-1 mb-4">{series.name}</p>
-                                <ol class="m-0 p-0 list-none flex flex-col gap-3 border-l border-[#008752]/25">
+                                <ol class="m-0 p-0 list-none flex flex-col gap-3 border-l border-line">
                                     {series.parts.map((post) => (
                                         <li class="pl-4">
                                             <a href={`/blog/${post.slug}`} class="group no-underline block text-[13px] leading-snug text-[#0f172a]">
