@@ -501,15 +501,23 @@ export const blogPosts: BlogPost[] = [
     title: "A Decision That Affected Our Engineering Workflow",
     date: "October 2026",
     excerpt:
-      "From learning Swift on the fly to proposing a Flutter rewrite: how transitioning to a single codebase transformed our mobile engineering workflow at Budi Luhur University.",
+      "Left as the only mobile developer maintaining two native apps, I proposed rewriting our student app in Flutter. Here's why, what it cost, and what changed.",
     tags: ["MobileDevelopment", "EngineeringWorkflow", "Flutter", "iOS", "Swift"],
-    content: `I want to tell a story about a decision I made that affected our engineering workflow. It started back when I was working at Budi Luhur University. When I first joined the developer team, I was assigned to create a new iOS application using Swift and SwiftUI—an app designed to help students with academic life, like checking grade history, marking attendance via QR codes, viewing schedules, and more.
+    content: `When I joined the developer team at Budi Luhur University, I was hired as an Android developer and handed an iOS project.
 
-Fun fact: before applying for the job, I had no idea I'd be building an iOS app because the interview focused entirely on Android development. It was a tough transition for me since I had to teach myself iOS development, get used to iOS, and learn how to navigate macOS :v. Long story short, I was able to deliver the product to the App Store in about 3 to 6 months.
+Fun fact: the interview had focused entirely on Android, so I had no idea I'd be building an iOS app. The assignment was a new student app in Swift and SwiftUI for checking grade history, marking attendance with QR codes, viewing class schedules, and more. I had to teach myself iOS development and, before that, learn how to use a Mac at all.
 
-That was a great milestone, but about 1–2 months after I started, the senior mobile developer resigned, leaving me as the only mobile developer at the university. Because of our limited mobile headcount, I proposed rebuilding the application using Flutter.
+About two months in, the senior mobile developer resigned. They had been maintaining the university's Android apps, including the Android version of the student app, so I became the only mobile developer at the university, responsible for native apps on two platforms in two languages.
 
-I had to learn yet another framework, but Alhamdulillah, the results were worth it. A friend joined the team to help with the rewrite, and our time spent fixing cross-platform bugs (iOS and Android) dropped significantly since we only had to maintain a single codebase.`,
+I kept going and shipped the iOS app to the App Store three months after I joined. It was a milestone I was proud of. But it also made the real problem obvious: every feature had to be built twice, every bug had to be found and fixed twice, and there was only one of me.
+
+That's when I proposed rebuilding the student app in Flutter.
+
+The alternative was to keep both native apps and accept that everything would move slowly. I chose Flutter because its performance is close to native on both Android and iOS, so moving to a single codebase wouldn't cost our users much in speed. To get approval, I pitched it to my supervisor with a cost comparison: how much developer time and headcount it would take to keep two native apps versus maintaining one Flutter app. The biggest trade-off was pausing feature work during the rewrite.
+
+I had to learn yet another framework, but Alhamdulillah, it was worth it. A colleague joined to help with the rewrite, which took about four to five months. Once we switched over, the difference was clear: we released more often, features shipped faster, and we saw fewer ANRs (Application Not Responding errors) on Android. We had one codebase, one place to fix bugs, and one release process for both platforms.
+
+Looking back, I still think it was the right call. Pausing features for a few months was worth it to stop doing every piece of work twice. The lesson I took from it wasn't "Flutter is better than native." It was that the right stack depends on the team you actually have, and with one or two mobile developers, two native codebases cost us more than any platform-specific advantage was worth.`,
     images: ["/assets/blogs/decision-affected-engineering-workflow/image-1.jpg"],
   },
   {
