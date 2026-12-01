@@ -47,6 +47,10 @@ export interface BlogPost {
   tags: string[];
   embeddedVideo?: string;
   images?: string[];
+  /** Shown on the homepage and highlighted on /writing. */
+  featured?: boolean;
+  /** Groups multi-part posts, e.g. a build log. */
+  series?: { name: string; part: number };
 }
 
 export interface ProjectDocumentation {
@@ -502,7 +506,8 @@ export const blogPosts: BlogPost[] = [
     date: "October 2026",
     excerpt:
       "Left as the only mobile developer maintaining two native apps, I proposed rewriting our student app in Flutter. Here's why, what it cost, and what changed.",
-    tags: ["MobileDevelopment", "EngineeringWorkflow", "Flutter", "iOS", "Swift"],
+    tags: ["Flutter", "MobileDevelopment", "iOS", "Swift", "EngineeringWorkflow"],
+    featured: true,
     content: `When I joined the developer team at Budi Luhur University, I was hired as an Android developer and handed an iOS project.
 
 Fun fact: the interview had focused entirely on Android, so I had no idea I'd be building an iOS app. The assignment was a new student app in Swift and SwiftUI for checking grade history, marking attendance with QR codes, viewing class schedules, and more. I had to teach myself iOS development and, before that, learn how to use a Mac at all.
@@ -522,11 +527,12 @@ Looking back, I still think it was the right call. Pausing features for a few mo
   },
   {
     slug: "building-myniyyah-mvp-reactnative",
-    title: "Building MyNiyyah #1",
+    title: "Building MyNiyyah #1: From Toxic Productivity to an MVP",
     date: "January 2026",
     excerpt:
       "A journey from toxic productivity to building an MVP for Muslim productivity with prayer tracking and daily journaling.",
-    tags: ["MVP", "React Native", "BuildInPublic", "CodeForUmmah", "100DaysOfWriting"],
+    tags: ["ReactNative", "BuildInPublic", "MobileDevelopment", "MVP"],
+    series: { name: "Building MyNiyyah", part: 1 },
     content: `Lately, I've developed a habit of journaling at night before going to bed. Honestly, this habit has really helped me reflect on what I achieved during the day and what I need to improve moving forward.
 
 In the past, I was caught in the trap of "Toxic Productivity"—studying and working non-stop around the clock under the illusion of being productive. Whenever I took a break, I felt guilty for not doing something productive, which eventually led to burnout.
@@ -543,11 +549,12 @@ It is still in the MVP development phase, but you can see a short demonstration 
   },
   {
     slug: "building-myniyyah-journal-categorization",
-    title: "Building MyNiyyah #2",
+    title: "Building MyNiyyah #2: Journal Categories",
     date: "February 2026",
     excerpt:
       "Adding journal categorization to MyNiyyah app. Categories help users recall their spiritual journey and serve as milestones during times of decreased motivation.",
-    tags: ["MVP", "React Native", "BuildInPublic", "CodeForUmmah", "100DaysOfWriting"],
+    tags: ["ReactNative", "BuildInPublic", "MobileDevelopment", "MVP"],
+    series: { name: "Building MyNiyyah", part: 2 },
     content: `One thing that makes daily journaling significantly more effective is organizing entries into categories.
 
 The reason for categorizing journals is that once you've been writing for more than a week and want to look back to track your progress, navigating through past entries becomes much easier when they are organized properly.
@@ -562,28 +569,20 @@ But it doesn't stop there.
 
 When someone experiences "futur" (a spiritual lull or dip in motivation in Islamic tradition), they can revisit their past entries and use them as stepping stones or milestones to rebuild their momentum.`,
     images: [
-      "/assets/blogs/myniyyah-3/image-1.jpg",
-      "/assets/blogs/myniyyah-3/image-2.jpg",
-      "/assets/blogs/myniyyah-3/image-3.jpg",
+      "/assets/blogs/building-myniyyah-journal-categorization/image-1.jpg",
+      "/assets/blogs/building-myniyyah-journal-categorization/image-2.jpg",
+      "/assets/blogs/building-myniyyah-journal-categorization/image-3.jpg",
     ],
   },
   {
     slug: "building-myniyyah-editor-block-system",
-    title: "Building MyNiyyah #3",
+    title: "Building MyNiyyah #3: A Block-Based Editor",
     date: "February 2026",
     excerpt:
       "Implementing an Editor Block System for the journaling feature - storing content as array of blocks instead of a single string, similar to Notion.",
-    tags: [
-      "MVP",
-      "React Native",
-      "BuildInPublic",
-      "CodeForUmmah",
-      "100DaysOfWriting",
-      "MobileDevelopment",
-    ],
-    content: `Building MyNiyyah #3
-
-Today, I learned about the Block Editor System and implemented it into our journaling feature—similar to how Notion works. Instead of saving content as a single long string, it is stored as an "array of blocks." Each block has its own distinct type and content.
+    tags: ["ReactNative", "BuildInPublic", "MobileDevelopment", "MVP"],
+    series: { name: "Building MyNiyyah", part: 3 },
+    content: `Today, I learned about the Block Editor System and implemented it into our journaling feature—similar to how Notion works. Instead of saving content as a single long string, it is stored as an "array of blocks." Each block has its own distinct type and content.
 
 In our implementation, I wanted two initial block types: one block for writing personal journal text, and another specialized block for displaying relevant Quranic or Hadith quotes alongside the entry.
 
@@ -597,7 +596,7 @@ The approach is straightforward: define custom types for journal blocks and vers
     date: "January 2026",
     excerpt:
       "Why planning tomorrow's schedule before bed is important - it makes mornings more efficient and eliminates the question of 'what should I do today?'",
-    tags: ["Productivity", "100DaysOfWriting"],
+    tags: ["Productivity"],
     content: `I believe planning tomorrow's schedule the night before is essential. Why? Because when you wake up, everything you set out to accomplish is already mapped out on your calendar. It makes mornings far more efficient since you don't have to spend mental energy asking yourself, "What should I do today?"
 
 Even though not every planned activity always goes strictly according to schedule, taking the time to plan still makes a huge difference.`,
@@ -609,10 +608,8 @@ Even though not every planned activity always goes strictly according to schedul
     date: "January 2026",
     excerpt:
       "After trying Flutter, Android Native, and iOS Native - React Native with Expo proved to be faster, lighter, and more flexible for development.",
-    tags: ["React Native", "Developer", "MVP", "100DaysOfWriting"],
-    content: `React Native so far...
-
-Over the past few months, I started experimenting with mobile app development using React Native.
+    tags: ["ReactNative", "MobileDevelopment", "DeveloperExperience"],
+    content: `Over the past few months, I started experimenting with mobile app development using React Native.
 
 Why React Native? It was actually an unusual reason: at the time, running Flutter, Android Native, or iOS Native was making my personal laptop struggle with performance. So I gave React Native + Expo a shot, hearing that the development workflow was simple and comparatively faster.
 
@@ -628,16 +625,16 @@ I haven't taken a React Native app all the way to large-scale production yet, so
     images: ["/assets/blogs/react-native-developer-experience/image-1.jpg"],
   },
   {
-    slug: "app-reviews-saturday-afternoon",
+    slug: "app-reviews-friday-afternoon",
     title: "Checking App Reviews on a Friday Afternoon",
     date: "September 2025",
     excerpt:
       "Checking the ratings and reviews section of an app I developed - turned out better than expected with many 5-star reviews and helpful suggestions.",
-    tags: ["MobileApps", "Flutter"],
+    tags: ["Flutter", "MobileDevelopment"],
     content: `A little Friday afternoon curiosity. On a whim, I opened the "ratings and reviews" section of an app I had been developing. Initially, I was a bit anxious that the reviews might be harsh. Alhamdulillah, it turned out much better than I anticipated—many students left 5-star ratings along with constructive feedback and feature suggestions.
 
 Thank you to all Blutizen (Budi Luhur students) who left 5 stars and shared helpful ideas for improvement. By the way, don't forget to update the Android app as well!`,
-    images: ["/assets/blogs/app-reviews-saturday-afternoon/image-1.jpg"],
+    images: ["/assets/blogs/app-reviews-friday-afternoon/image-1.jpg"],
   },
   {
     slug: "vibe-coding-fleet-management",
@@ -645,10 +642,9 @@ Thank you to all Blutizen (Budi Luhur students) who left 5 stars and shared help
     date: "August 2025",
     excerpt:
       "Experiment building a fleet management system with Flutter and Firebase using AI assistance - exploring clean architecture concepts while keeping API costs around $20.",
-    tags: ["VibeCoding", "Flutter", "Firebase", "MobileApps"],
-    content: `🚀 Vibe Coding Edition: Fleet Management System
-
-A while back, I experimented with building a mobile-based fleet management system with a modest API budget cap of around $20. The outcome was quite satisfying—the application runs smoothly, even though several features could still use refinement.
+    tags: ["AI", "Flutter", "Firebase", "MobileDevelopment"],
+    featured: true,
+    content: `A while back, I experimented with building a mobile-based fleet management system with a modest API budget cap of around $20. The outcome was quite satisfying—the application runs smoothly, even though several features could still use refinement.
 
 Architecturally, this project attempts to adopt clean architecture principles, though I'm still learning and evaluating whether every pattern strictly adheres to best practices.
 
@@ -656,7 +652,7 @@ For vehicle tracking, I leveraged the Firebase Realtime Database, even though so
 
 What made this project interesting was trusting AI with almost the entire pipeline: from project setup and UI slicing to Google Maps integration.
 
-However, this experiment also served as a clear reminder: while AI is immensely helpful, manual engineering judgment is still indispensable for debugging errors and ensuring the app behaves as expected (case in point: the AI-generated code still had several bugs that required manual intervention) 👉
+However, this experiment also served as a clear reminder: while AI is immensely helpful, manual engineering judgment is still indispensable for debugging errors and ensuring the app behaves as expected (case in point: the AI-generated code still had several bugs that required manual intervention).
 
 In my view, AI is an incredibly powerful co-pilot in software development, but by no means a full replacement for engineers.`,
     embeddedVideo:
@@ -669,9 +665,8 @@ In my view, AI is an incredibly powerful co-pilot in software development, but b
     excerpt:
       "Lessons from a Software Engineer Growth Community event about the difference between prompt engineering and context engineering.",
     tags: ["AI", "PromptEngineering", "ContextEngineering"],
-    content: `Prompt Engineering 🤔, Context Engineering ✅
-
-I recently attended an event hosted by the Software Engineer Growth Community titled "Budget-Friendly Claude Code." Even though I hadn't used Claude Code yet, I took away an eye-opening insight: the importance of context engineering.
+    featured: true,
+    content: `I recently attended an event hosted by the Software Engineer Growth Community titled "Budget-Friendly Claude Code." Even though I hadn't used Claude Code yet, I took away an eye-opening insight: the importance of context engineering.
 
 Here is the key distinction between prompt engineering and context engineering:
 
@@ -704,7 +699,8 @@ Jazaakallaahu khayran Thom, Salams from Indonesia. 🇮🇩`,
     date: "July 2025",
     excerpt:
       "Product preview of a thesis project - E-KTP verification using CNN for classification and Tesseract OCR for text extraction, with database validation.",
-    tags: ["Developers", "AI", "MobileDeveloper", "Flutter", "ImageProcessing"],
+    tags: ["AI", "ImageProcessing", "Flutter", "MobileDevelopment"],
+    featured: true,
     content: `Putting together a quick product preview of the app I built for my undergraduate thesis, since there wasn't a live demo app available 😁
 
 Here's how the identity card verification pipeline works:
@@ -718,6 +714,16 @@ Implementing OCR on physical ID cards was quite a challenge, especially for comp
     ],
   },
 ];
+
+const postTimestamp = (post: BlogPost) => new Date(`1 ${post.date}`).getTime();
+
+/** Newest first; later series parts win ties within the same month. */
+export const sortedBlogPosts: BlogPost[] = [...blogPosts].sort(
+  (a, b) =>
+    postTimestamp(b) - postTimestamp(a) || (b.series?.part ?? 0) - (a.series?.part ?? 0),
+);
+
+export const featuredBlogPosts: BlogPost[] = sortedBlogPosts.filter((post) => post.featured);
 
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/mohammad-zaghy-zalayetha-sofjan/",
