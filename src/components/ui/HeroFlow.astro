@@ -48,15 +48,6 @@ const {
     <div class="relative z-1">
         <slot />
     </div>
-
-    <!-- Minimal Play/Pause button -->
-    <button
-        type="button"
-        class="hero-flow-toggle absolute right-3 bottom-3 z-10 px-2.5 py-1 text-[10px] font-mono text-[#64748b] bg-white/80 hover:bg-white border border-[#e2e8f0] rounded-full transition-all backdrop-blur-xs cursor-pointer opacity-50 hover:opacity-100 shadow-2xs"
-        aria-label="Pause background animation"
-    >
-        ❚❚ Pause
-    </button>
 </div>
 
 <script>
@@ -151,7 +142,6 @@ void main() {
 
         containers.forEach((container) => {
             const canvas = container.querySelector<HTMLCanvasElement>(".hero-flow-canvas");
-            const toggle = container.querySelector<HTMLButtonElement>(".hero-flow-toggle");
             if (!canvas) return;
 
             const gl = canvas.getContext("webgl", {
@@ -227,10 +217,10 @@ void main() {
             const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: 0, target: 0 };
 
             // Track state explicitly:
-            // 1. User manual pause (or prefers-reduced-motion)
+            // 1. prefers-reduced-motion (render one static frame)
             // 2. Viewport intersection (pause when scrolled off-screen)
             // 3. Document visibility (pause when tab hidden / minimized)
-            let userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             let isIntersecting = true;
             let isDocumentVisible = document.visibilityState === "visible";
 
@@ -260,7 +250,7 @@ void main() {
                 gl.drawArrays(gl.TRIANGLES, 0, 3);
             };
 
-            const shouldRun = () => !userPaused && isIntersecting && isDocumentVisible;
+            const shouldRun = () => !reducedMotion && isIntersecting && isDocumentVisible;
 
             const frame = (now: number) => {
                 const dt = Math.min((now - last) / 1000, 0.1);
@@ -348,23 +338,6 @@ void main() {
                 syncPlaybackState();
             };
             document.addEventListener("visibilitychange", onVisibilityChange);
-
-            if (toggle) {
-                toggle.textContent = userPaused ? "▶ Play" : "❚❚ Pause";
-                toggle.setAttribute(
-                    "aria-label",
-                    userPaused ? "Play background animation" : "Pause background animation",
-                );
-                toggle.addEventListener("click", () => {
-                    userPaused = !userPaused;
-                    toggle.textContent = userPaused ? "▶ Play" : "❚❚ Pause";
-                    toggle.setAttribute(
-                        "aria-label",
-                        userPaused ? "Play background animation" : "Pause background animation",
-                    );
-                    syncPlaybackState();
-                });
-            }
         });
     }
 
