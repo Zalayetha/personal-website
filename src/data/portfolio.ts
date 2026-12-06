@@ -537,9 +537,9 @@ export const projects: Project[] = [
 
       The evals run on the simulated data. The forecast has 27.6%
       less error than cooking the same as last week, against a 15%
-      target. 20/20 reports use only real numbers, 98% of the AI's
-      claims are supported by the data, and 8/8 attempts to trick the
-      AI failed. A full nightly run costs about $0.004 per outlet in
+      target. 20/20 reports use only real numbers, 90% of the AI's
+      claims are supported by the data, and 16/16 attempts to trick
+      the AI failed. A full nightly run costs about $0.004 per outlet in
       AI calls, because most of the pipeline is fixed code.
     `,
     iveLearned: `
@@ -985,6 +985,7 @@ export const seriesPartTitle = (post: BlogPost): string => post.title.replace(/^
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/mohammad-zaghy-zalayetha-sofjan/",
   github: "https://github.com/Zalayetha",
+  portfolioDeck: "https://pitch.com/v/zaghy-zalayetha-portfolio-ay36yp",
 };
 
 export const contact = {
