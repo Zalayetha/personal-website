@@ -84,17 +84,19 @@ const breadcrumbs = [
                                             </span>
                                         </div>
 
-                                        <p class="text-[14px] text-[#64748b] leading-[1.65] mt-1.5 mb-3 max-w-2xl">
+                                        <p class:list={["text-[14px] text-[#64748b] leading-[1.65] mt-1.5 max-w-2xl", project.techStack.length > 0 && "mb-3"]}>
                                             {project.tagline}
                                         </p>
 
-                                        <div class="flex flex-wrap items-center gap-1.5">
-                                            {project.techStack.map((tech) => (
-                                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#e8f8f0] text-[#008752] border border-[#008752]/20 font-medium">
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
+                                        {project.techStack.length > 0 && (
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                {project.techStack.map((tech) => (
+                                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#e8f8f0] text-[#008752] border border-[#008752]/20 font-medium">
+                                                        {tech}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </a>
