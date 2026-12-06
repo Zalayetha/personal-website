@@ -217,12 +217,20 @@ const projectSchema = {
                 <section class="mb-12">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                         {documentation.map((item) => (
-                            <figure class="m-0 flex flex-col">
-                                <div class="rounded-2xl overflow-hidden border border-[#e2e8f0] bg-[#f8fafc] shadow-xs hover:border-[#008752]/30 transition-all">
+                            <figure class:list={["m-0 flex flex-col", item.featured && "md:row-span-2"]}>
+                                <div
+                                    class:list={[
+                                        "rounded-2xl overflow-hidden border border-[#e2e8f0] bg-[#f8fafc] shadow-xs hover:border-[#008752]/30 transition-all",
+                                        item.featured && "md:relative md:flex-1",
+                                    ]}
+                                >
                                     <img
                                         src={item.image}
                                         alt={item.title}
-                                        class="w-full h-auto object-cover"
+                                        class:list={[
+                                            "w-full h-auto object-cover",
+                                            item.featured && "md:absolute md:inset-0 md:h-full md:object-top",
+                                        ]}
                                         loading="eager"
                                     />
                                 </div>

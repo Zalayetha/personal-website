@@ -57,6 +57,8 @@ export interface ProjectDocumentation {
   title: string;
   image: string;
   caption?: string;
+  /** Spans two rows on desktop, beside the images that follow it. */
+  featured?: boolean;
 }
 
 export type ProjectCategory = "professional" | "personal";
@@ -489,6 +491,7 @@ export const projects: Project[] = [
       {
         title: "Nightly morning brief",
         image: "/assets/sisaku-morning-brief.png",
+        featured: true,
         caption:
           "Sent at 22:00 per outlet: yesterday's waste in Rupiah, kg and CO₂e, spikes with causes, and tomorrow's prep with approval flags. Bahasa Indonesia, simulated outlet.",
       },
@@ -497,6 +500,12 @@ export const projects: Project[] = [
         image: "/assets/sisaku-copilot-chart.png",
         caption:
           "A manager asks for March waste; the Copilot queries kitchen-mcp and draws the chart in-process.",
+      },
+      {
+        title: "Tracing in Anvia Lens",
+        image: "/assets/sisaku-lens-overview.png",
+        caption:
+          "Every LLM and tool call is traced in a self-hosted Anvia Lens: 221 traces and 2.3M tokens over 30 days for $0.29, with a 0.0% error rate.",
       },
     ],
     tagline: "AI copilot that tells kitchens how much to cook",
