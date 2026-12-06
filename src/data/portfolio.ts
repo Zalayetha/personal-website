@@ -258,6 +258,12 @@ export const projects: Project[] = [
         caption:
           "Scope 1, 2, and 3 emissions performance and emission-entry task compliance, filtered by organization, entity, facility, and period. Shown with mock data.",
       },
+      {
+        title: "Marketing Landing Page",
+        image: "/assets/c3arbon-landing.png",
+        caption:
+          "Public marketing site for C3ARBON ONE, built with Astro, React, and Tailwind CSS.",
+      },
     ],
     tagline: "Carbon accounting and sustainability intelligence platform",
     summary: `
