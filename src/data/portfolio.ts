@@ -69,7 +69,7 @@ export interface Project {
   tagline: string;
   summary: string;
   image?: string;
-  iconName?: "FingerprintPattern" | "ChartScatter" | "VoiceWave";
+  iconName?: "FingerprintPattern" | "ChartScatter" | "VoiceWave" | "Utensils";
   screenshots?: string;
   techStack: string[];
   features: string[];
@@ -480,6 +480,97 @@ export const projects: Project[] = [
       "Real-time session progress and completion tracking",
     ],
     links: {},
+  },
+  {
+    title: "SisaKu",
+    category: "personal",
+    slug: "sisaku",
+    documentation: [
+      {
+        title: "Nightly morning brief",
+        image: "/assets/sisaku-morning-brief.png",
+        caption:
+          "Sent at 22:00 per outlet: yesterday's waste in Rupiah, kg and CO₂e, spikes with causes, and tomorrow's prep with approval flags. Bahasa Indonesia, simulated outlet.",
+      },
+      {
+        title: "Copilot data answer",
+        image: "/assets/sisaku-copilot-chart.png",
+        caption:
+          "A manager asks for March waste; the Copilot queries kitchen-mcp and draws the chart in-process.",
+      },
+    ],
+    tagline: "AI copilot that tells kitchens how much to cook",
+    summary: `
+      Commercial kitchens in Indonesia set tomorrow's prep by gut
+      feel, and the over-prep ends up in the bin. Indonesia wastes
+      23–48 million tons of food a year, worth Rp 213–551 trillion
+      (4–5% of GDP, Bappenas), and hotels, restaurants and caterers
+      are the second-largest source.
+
+      SisaKu is a solo personal product that tells a kitchen how much
+      to cook tomorrow, explains why, and waits for a person's OK. It
+      lives in Telegram: staff send a photo of the waste, a nightly
+      pipeline writes the morning brief, and managers ask questions
+      that are answered from the data with numbers and a chart.
+
+      It is a working prototype running on simulated data for two
+      outlets.
+    `,
+    impact: `
+      I built the whole system as a TypeScript monorepo: a nightly
+      pipeline on BullMQ (ingest, analyze, forecast, recommend,
+      report) that runs at 22:00 per outlet, and a Kitchen Copilot
+      agent on Telegram that logs waste and answers data questions.
+      Agents reach kitchen data only through two MCP servers I built,
+      kitchen-mcp and impact-mcp, and reference knowledge through RAG
+      on Qdrant. Every LLM and tool call is traced in Anvia Lens, and
+      everything is deployed on a Google Cloud VM.
+
+      The evals run on the simulated data. The forecast has 27.6%
+      less error than cooking the same as last week, against a 15%
+      target. 20/20 reports use only real numbers, 98% of the AI's
+      claims are supported by the data, and 8/8 attempts to trick the
+      AI failed. A full nightly run costs about $0.004 per outlet in
+      AI calls, because most of the pipeline is fixed code.
+    `,
+    iveLearned: `
+      Through this project, I learned where to draw the line between
+      AI judgment and fixed code: the AI explains spikes, adjusts for
+      holidays and picks tools, while code does the forecast baseline,
+      the Rupiah and CO₂e math, and re-checks every number before a
+      report is sent.
+
+      I also learned to treat evals as the gate for every prompt
+      change, including calibrating an LLM judge against hand-labelled
+      cases, and to design human approval gates so an agent never
+      saves, approves or submits anything without a person's tap.
+    `,
+    iconName: "Utensils",
+    techStack: [
+      "TypeScript",
+      "Anvia SDK",
+      "MCP",
+      "Hono",
+      "BullMQ",
+      "PostgreSQL",
+      "Drizzle",
+      "Qdrant",
+      "Redis",
+      "Telegram",
+      "Anvia Lens",
+      "Vitest",
+      "Playwright",
+      "Google Cloud Platform",
+    ],
+    features: [
+      "Nightly prep forecast per item with an approval gate",
+      "Waste spike detection with agent-investigated causes",
+      "Telegram copilot for waste photos and data questions",
+      "Rupiah and CO₂e waste impact with cited sources",
+    ],
+    links: {
+      github: "https://github.com/Zalayetha/SisaKu",
+    },
   },
   {
     title: "E-KTP Verification System",
