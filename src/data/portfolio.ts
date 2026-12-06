@@ -98,7 +98,6 @@ export const experience: Experience[] = [
     location: "Indonesia • Remote",
     description:
       "Developing end-to-end full-stack web solutions and carbon accounting tools for sustainability intelligence.",
-    skills: ["PHP", "Laravel", "TypeScript", "React", "Node.js", "MySQL", "Tailwind CSS"],
   },
   {
     company: "Universitas Budi Luhur",
@@ -248,6 +247,78 @@ export const skillGroups: SkillCategory[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    title: "C3ARBON ONE",
+    slug: "c3arbon",
+    documentation: [
+      {
+        title: "Emissions Dashboard",
+        image: "/assets/c3arbon-dashboard.png",
+        caption:
+          "Scope 1, 2, and 3 emissions performance and emission-entry task compliance, filtered by organization, entity, facility, and period. Shown with mock data.",
+      },
+      {
+        title: "Marketing Landing Page",
+        image: "/assets/c3arbon-landing.png",
+        caption: "Public marketing site introducing C3ARBON ONE and its product packages.",
+      },
+    ],
+    tagline: "Carbon accounting and sustainability intelligence platform",
+    summary: `
+      A carbon accounting and sustainability platform that helps
+      organizations record, manage, and report their greenhouse gas
+      emissions across Scope 1, 2, and 3, from individual facilities
+      up to the whole company group.
+
+      I work as a Software Engineer at C3ARBON, an early-stage
+      startup, where I own the product end to end: from emission
+      entry and emission factor management to reporting, facility
+      mapping, and the marketing landing page.
+    `,
+    impact: `
+      I built the core emission management workflow, including
+      emission entry for every organization and emission factor
+      reporting, giving teams one place to track and report their
+      carbon footprint.
+
+      One feature I'm most proud of is automatic emission-factor
+      selection for bulk Excel emission imports. An LLM was proposed
+      for this, but after analyzing the problem I proposed starting
+      simple: a deterministic matcher that compares each row's
+      activity description against our emission factor library
+      using longest common substring similarity. Rows without a
+      confident match are left for the user to choose manually.
+
+      On a labelled benchmark it auto-matched 60–66% of rows with
+      ~97% precision, cutting estimated selection and review time
+      from ~50 to ~25 minutes per 100 rows (~50%), with zero LLM API
+      calls.
+
+      I also designed and built the company's marketing landing
+      page.
+    `,
+    iveLearned: `
+      Through this project, I learned to start with the simplest
+      solution that can be measured, and to escalate to heavier
+      tools like LLMs only when the data says it's needed. I also
+      gained experience owning a product end to end, from data
+      modeling and backend logic to the public-facing website.
+    `,
+    image: "/assets/c3arbon-icon.png",
+    // Tech stack intentionally hidden for confidentiality.
+    techStack: [],
+    features: [
+      "Emission entry per organization across Scope 1, 2, and 3",
+      "Emission factor library and reporting",
+      "Automatic emission-factor selection for bulk Excel imports",
+      "Facility map for each company group",
+      "Emission reporting dashboard",
+      "Marketing landing page",
+    ],
+    links: {
+      live: "https://c3arbon-one.com",
+    },
+  },
   {
     title: "Student Budi Luhur",
     slug: "student-budi-luhur",
