@@ -501,6 +501,65 @@ export const projects: Project[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "2026-retrospective",
+    title: "My 2026 Retrospective",
+    date: "December 2026",
+    excerpt:
+      "Starting a service business, Umra, a new fullstack role, leaving Budi Luhur University, and two bootcamps at Devscale Indonesia. A look back at the ups and downs of 2026.",
+    tags: ["Retrospective", "CareerGrowth", "Reflection"],
+    featured: true,
+    content: `2026 is almost over, so I want to take a moment for muhasabah: to look back at what happened this year, what I learned, and what I want to carry into the next one.
+
+It was the busiest year of my life so far. Here's how it went.
+
+### The year at a glance
+
+• **January:** I started a service-based business, then went for Umra at the end of the month.
+• **March:** I started a freelance contract as a fullstack engineer at an early-stage startup building carbon accounting software. In the same month, I resigned from my job as a staff programmer at Budi Luhur University and started the Fullstack Engineering bootcamp at Devscale Indonesia.
+• **March to July:** Fullstack Engineering bootcamp, alongside work.
+• **August to November:** AI Product Engineering bootcamp, also alongside work.
+• **December:** still at the startup, with both bootcamps finished. Alhamdulillah.
+
+### Clients come to people, not companies
+
+I started the year planning to build a service-based business. I imagined clients finding the company and the company taking on projects. That's not quite what happened. I did get clients, but they came to me as a person, not as a company. They hired me because they knew me or someone vouched for me, not because of a brand.
+
+At first it felt like the business hadn't worked out. Looking back, it taught me something real: before people trust a company, they trust a person. A business is built on that trust, not the other way around.
+
+### Umra as a reset
+
+Right after starting something ambitious, I went for Umra. Being there made me step back and think about my niyyah, why I was doing all of this in the first place. It's easy to chase work just to feel busy. Umra reminded me that the intention behind the work matters as much as the work itself, and that stepping back to reflect is not wasted time.
+
+### Three projects at once
+
+Around March, for a while, I was working on three projects at the same time: two mobile apps and one fullstack web app. One was a mobile app at Budi Luhur University, one was a dyslexia test app for a client, and the third was the carbon accounting software at the startup. Each used a different stack, so every day meant switching languages, codebases, and ways of thinking.
+
+After I resigned, it went down to two projects, but I added the bootcamps on top. Studying in the evenings after a full day of client work was hard. Some days I felt tired and behind on everything. But the bootcamps often taught me exactly what I needed at work the following week, and that made it worth it.
+
+**What I learned:** context switching costs more than it looks. Working on three things at once doesn't mean doing three times the work. More often, it means doing each one a little worse.
+
+### Leaving the safe job
+
+Resigning from Budi Luhur University was the hardest decision of the year. It was a stable job, and I had grown a lot there. But the load was too much. My role at the startup was fullstack, which was new for me, and I was afraid I couldn't perform well if I kept splitting my attention. I also knew that moving into a new industry meant I had to upskill seriously.
+
+So I chose to focus. Giving up that stability was scary, and I doubted myself many times. But it gave me room to grow into the new role, and I don't regret it.
+
+### The ups and downs
+
+**The downs:** tiredness, pressure, and a constant fear that I wasn't good enough for the new role. Some weeks I felt like I was barely keeping up.
+
+**The ups:** getting clients on my own, growing into a fullstack engineer, finishing both programs at Devscale Indonesia, and the peace of Umra at the start of the year.
+
+### What I'm carrying into 2027
+
+• **Focus:** fewer things at once, done properly.
+• **Keep upskilling:** fullstack and AI product engineering are only the beginning.
+• **Build trust first:** clients, teammates, and opportunities all come from it.
+
+2026 wasn't easy, but Alhamdulillah, it was a year of growth. Thank you to everyone who supported me along the way. Let's see what 2027 brings.`,
+    images: ["/assets/blogs/2026-retrospective/image-1.jpg"],
+  },
+  {
     slug: "decision-affected-engineering-workflow",
     title: "A Decision That Affected Our Engineering Workflow",
     date: "October 2026",
