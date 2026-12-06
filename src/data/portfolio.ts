@@ -98,7 +98,6 @@ export const experience: Experience[] = [
     location: "Indonesia • Remote",
     description:
       "Developing end-to-end full-stack web solutions and carbon accounting tools for sustainability intelligence.",
-    skills: ["PHP", "Laravel", "JavaScript", "Node.js", "MySQL", "Astro", "React", "Tailwind CSS"],
   },
   {
     company: "Universitas Budi Luhur",
@@ -261,8 +260,7 @@ export const projects: Project[] = [
       {
         title: "Marketing Landing Page",
         image: "/assets/c3arbon-landing.png",
-        caption:
-          "Public marketing site for C3ARBON ONE, built with Astro, React, and Tailwind CSS.",
+        caption: "Public marketing site introducing C3ARBON ONE and its product packages.",
       },
     ],
     tagline: "Carbon accounting and sustainability intelligence platform",
@@ -297,7 +295,7 @@ export const projects: Project[] = [
       calls.
 
       I also designed and built the company's marketing landing
-      page with Astro and React.
+      page.
     `,
     iveLearned: `
       Through this project, I learned to start with the simplest
@@ -307,23 +305,15 @@ export const projects: Project[] = [
       modeling and backend logic to the public-facing website.
     `,
     image: "/assets/c3arbon-icon.png",
-    techStack: [
-      "PHP",
-      "Laravel",
-      "JavaScript",
-      "Node.js",
-      "MySQL",
-      "Astro",
-      "React",
-      "Tailwind CSS",
-    ],
+    // Tech stack intentionally hidden for confidentiality.
+    techStack: [],
     features: [
       "Emission entry per organization across Scope 1, 2, and 3",
       "Emission factor library and reporting",
       "Automatic emission-factor selection for bulk Excel imports",
       "Facility map for each company group",
       "Emission reporting dashboard",
-      "Marketing landing page built with Astro and React",
+      "Marketing landing page",
     ],
     links: {
       live: "https://c3arbon-one.com",
