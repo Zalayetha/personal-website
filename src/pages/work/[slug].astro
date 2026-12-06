@@ -33,7 +33,10 @@ const {
     techStack,
     features,
     links,
+    category,
 } = project;
+
+const categoryLabel = category === "professional" ? "Professional Work" : "Personal Project";
 
 function parseParagraphs(text: string): string[] {
     return text
@@ -129,7 +132,7 @@ const projectSchema = {
                         </div>
 
                         <div>
-                            <span class="eyebrow block mb-1 text-[#64748b]">Case Study</span>
+                            <span class="eyebrow block mb-1 text-[#64748b]">{categoryLabel}</span>
                             <h1 class="text-[clamp(26px,3.8vw,38px)] font-bold tracking-[-0.04em] text-[#0f172a] leading-[1.15] m-0">
                                 {title}<span class="text-[#008752]">.</span>
                             </h1>

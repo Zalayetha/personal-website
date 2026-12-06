@@ -59,7 +59,10 @@ export interface ProjectDocumentation {
   caption?: string;
 }
 
+export type ProjectCategory = "professional" | "personal";
+
 export interface Project {
+  category: ProjectCategory;
   documentation?: ProjectDocumentation[];
   title: string;
   slug: string;
@@ -249,6 +252,7 @@ export const skillGroups: SkillCategory[] = [
 export const projects: Project[] = [
   {
     title: "C3ARBON ONE",
+    category: "professional",
     slug: "c3arbon",
     documentation: [
       {
@@ -321,6 +325,7 @@ export const projects: Project[] = [
   },
   {
     title: "Student Budi Luhur",
+    category: "professional",
     slug: "student-budi-luhur",
     tagline: "Academic companion app for university students",
     summary: `
@@ -369,6 +374,7 @@ export const projects: Project[] = [
   },
   {
     title: "Employee Budi Luhur",
+    category: "professional",
     slug: "employee-budi-luhur",
     tagline: "Employee management for university staff",
     summary: `
@@ -414,6 +420,7 @@ export const projects: Project[] = [
   },
   {
     title: "Dyslexia Early Detection",
+    category: "professional",
     slug: "dyslexia-early-detection",
     documentation: [
       {
@@ -476,6 +483,7 @@ export const projects: Project[] = [
   },
   {
     title: "E-KTP Verification System",
+    category: "personal",
     slug: "ektp-verification",
     tagline: "OCR-based identity card verification",
     summary: `
@@ -521,6 +529,7 @@ export const projects: Project[] = [
   },
   {
     title: "Santana",
+    category: "personal",
     slug: "santana",
     tagline: "Disaster text classification with ML",
     summary: `
